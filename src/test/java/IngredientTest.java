@@ -1,28 +1,45 @@
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import praktikum.Ingredient;
 import praktikum.IngredientType;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static praktikum.IngredientType.SAUCE;
 
 public class IngredientTest {
-    private Ingredient ingredient = new Ingredient(SAUCE, "IngredientName", 20.0f);
 
-    @Test
-    public void getPrice() {
-        String result = ingredient.getName();
-        assertEquals("IngredientName", result);
+    @ParameterizedTest
+    @CsvSource({
+            "SAUCE, Hot sauce, 100",
+            "SAUCE, Sour cream, 200",
+            "FILLING, Cutlet, 150",
+            "FILLING, Cheese, 80"
+    })
+    void getNameShouldReturnCorrectName(String type, String name, float price) {
+        Ingredient ingredient = new Ingredient(IngredientType.valueOf(type), name, price);
+        assertEquals(name, ingredient.getName());
     }
 
-    @Test
-    public void getName() {
-        float result = ingredient.getPrice();
-        assertEquals(20.0f, result, 0.05f);
+    @ParameterizedTest
+    @CsvSource({
+            "SAUCE, Hot sauce, 100",
+            "SAUCE, Sour cream, 200",
+            "FILLING, Cutlet, 150",
+            "FILLING, Cheese, 80"
+    })
+    void getPriceShouldReturnCorrectPrice(String type, String name, float price) {
+        Ingredient ingredient = new Ingredient(IngredientType.valueOf(type), name, price);
+        assertEquals(price, ingredient.getPrice(), 0.0001f);
     }
 
-    @Test
-    public void getType() {
-        IngredientType result = ingredient.getType();
-        assertEquals(SAUCE, result);
+    @ParameterizedTest
+    @CsvSource({
+            "SAUCE, Hot sauce, 100, SAUCE",
+            "SAUCE, Sour cream, 200, SAUCE",
+            "FILLING, Cutlet, 150, FILLING",
+            "FILLING, Cheese, 80, FILLING"
+    })
+    void getTypeShouldReturnCorrectType(String type, String name, float price, String expectedType) {
+        Ingredient ingredient = new Ingredient(IngredientType.valueOf(type), name, price);
+        assertEquals(IngredientType.valueOf(expectedType), ingredient.getType());
     }
 }
